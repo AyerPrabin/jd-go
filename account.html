@@ -1,0 +1,104 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>My account | JD Go</title>
+<link rel="stylesheet" href="db/forms.css">
+<header><a href="index.html" class="logo"><strong>JD<i>Go</i></strong></a><a href="partner.html">Own a business? Join →</a></header>
+<main>
+<section class="panel" id="out">
+<div class="tabs" role="tablist" id="tabs"><button role="tab" data-t="in">Sign in</button><button role="tab" data-t="up">Create account</button></div>
+<form id="auth" novalidate>
+<h2 id="atitle"></h2><p class="note" id="anote"></p>
+<button type="button" class="gbtn" id="google" hidden><svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.8 6C12.3 13.6 17.6 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.4 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.3.8-4.7l-7.8-6C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.7l7.8-6z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.4 0-11.7-4.1-13.6-9.8l-7.8 6C6.6 42.6 14.6 48 24 48z"/></svg>Continue with Google</button><p class="or" id="or" hidden>or</p>
+<div class="seg" role="radiogroup" aria-label="Use phone or email" id="how"><button type="button" role="radio" data-h="phone">📱 Phone</button><button type="button" role="radio" data-h="email">✉️ Email</button></div>
+<label data-for="up">Your name<input name="name" minlength="2" maxlength="60" autocomplete="name"></label>
+<label data-for="up phone">Phone<input name="phone" type="tel" inputmode="numeric" pattern="9[78][0-9]{8}" maxlength="10" title="10-digit Nepali mobile, e.g. 98XXXXXXXX" placeholder="98XXXXXXXX" autocomplete="tel-national"></label>
+<label data-for="up">City<select name="city"><option>Mahendranagar</option><option>Dhangadhi</option><option>Kathmandu</option><option>Other</option></select></label>
+<label data-for="email">Email<input name="email" type="email" maxlength="100" autocomplete="email"></label>
+<label>Password (8+ letters)<input name="password" type="password" minlength="8" maxlength="72"></label>
+<button class="go" id="abtn"></button>
+<p class="note" id="forgot" style="margin:12px 0 0"><a href="#" id="smsin">Forgot password? Sign in with an SMS code</a></p>
+<p id="msg" role="status"></p>
+<p class="note" style="margin-top:14px">You can also order without an account. Restaurant, hotel or rider? <a href="partner.html">Use the business sign-up</a>.</p>
+</form>
+<form id="codebox" hidden novalidate>
+<h2>Enter the code</h2><p class="note" id="codenote"></p>
+<label>6-digit code<input name="code" required inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6"></label>
+<button class="go" id="cbtn">Verify</button>
+<p style="display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 0"><button type="button" class="ghost" id="again">Send again</button><button type="button" class="ghost" id="back">← Back</button></p>
+<p id="cmsg" role="status"></p>
+</form>
+</section>
+<section class="panel" id="finish" hidden><h2>One more step</h2><p class="note">Add your name and phone so restaurants and hotels can call you.</p>
+<form id="pf" novalidate><label>Your name<input name="name" required minlength="2" maxlength="60" autocomplete="name"></label>
+<label>Phone<input name="phone" required type="tel" inputmode="numeric" pattern="9[78][0-9]{8}" maxlength="10" title="10-digit Nepali mobile, e.g. 98XXXXXXXX" placeholder="98XXXXXXXX"></label>
+<label>City<select name="city"><option>Mahendranagar</option><option>Dhangadhi</option><option>Kathmandu</option><option>Other</option></select></label>
+<button class="go" id="pbtn">Save</button><p id="pmsg" role="status"></p></form></section>
+<section class="panel" id="in" hidden>
+<h2 id="hello"></h2><p class="note" id="who"></p>
+<div id="biz"></div>
+<h2 style="margin-top:22px">My orders</h2><div id="orders"><p class="note">Loading…</p></div>
+<p style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap"><a class="ghost" style="text-decoration:none;border-radius:30px;padding:12px 18px;background:#f4eee6;color:#30201c" href="index.html">← Order food or book a room</a><button class="ghost" id="signout">Sign out</button></p>
+</section>
+</main>
+<script src="db/config.js"></script><script src="db/api.js"></script>
+<script>
+const $=s=>document.querySelector(s),f=$('#auth'),cb=$('#codebox'),msg=$('#msg'),btn=$('#abtn')
+let tab='in',how='phone',codeFor=null,codePhone=''
+function paint(){
+document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===tab))
+document.querySelectorAll('#how button').forEach(b=>b.setAttribute('aria-checked',b.dataset.h===how))
+f.querySelectorAll('[data-for]').forEach(l=>{const want=l.dataset.for.split(' '),show=want.includes(tab)||want.includes(how);l.hidden=!show;l.querySelector('input,select').required=show&&l.querySelector('select')===null})
+f.password.required=true;f.password.autocomplete=tab==='up'?'new-password':'current-password'
+$('#forgot').hidden=!(tab==='in'&&how==='phone')
+$('#atitle').textContent=tab==='up'?'Create your account':'Welcome back'
+$('#anote').textContent=tab==='up'?(how==='phone'?'For customers. We send one SMS code to check your phone. Free.':'For customers: order food and book rooms faster. Free.'):'Sign in to see your orders and fill your details faster.'
+btn.textContent=tab==='up'?(how==='phone'?'Send code':'Create account'):'Sign in'
+msg.className='';msg.textContent=LIVE?'':'Demo mode: accounts are not connected yet.'}
+$('#tabs').onclick=e=>{const b=e.target.closest('button');if(b){tab=b.dataset.t;paint()}}
+$('#how').onclick=e=>{const b=e.target.closest('button');if(b){how=b.dataset.h;paint()}}
+if(!FEAT.sms){how='email';$('#how').hidden=true}
+$('#google').hidden=$('#or').hidden=!FEAT.google;$('#google').onclick=()=>authOAuth('google')
+tab=location.hash==='#signup'?'up':'in';paint()
+const say=(el,cls,t)=>{el.className=cls;el.textContent=t}
+async function busy(b,label,fn){const old=b.textContent;b.disabled=true;b.textContent=label;try{await fn()}finally{b.disabled=false;b.textContent=b===btn?(tab==='up'?(how==='phone'?'Send code':'Create account'):'Sign in'):old}}
+function askCode(purpose,phone){codeFor=purpose;codePhone=phone;f.hidden=true;$('#tabs').hidden=true;cb.hidden=false;cb.reset();$('#cmsg').textContent=''
+$('#codenote').textContent='We sent an SMS code to '+phone+'. It can take a minute.';cb.code.focus()}
+function closeCode(){cb.hidden=true;f.hidden=false;$('#tabs').hidden=false}
+$('#back').onclick=closeCode
+$('#again').onclick=()=>busy($('#again'),'Sending…',async()=>{try{codeFor==='signup'?await authCall('resend',{type:'sms',phone:e164(codePhone)}):await authSendCode(codePhone);say($('#cmsg'),'good','New code sent.')}catch(x){say($('#cmsg'),'bad',x.message)}})
+cb.onsubmit=e=>{e.preventDefault();if(!cb.checkValidity()){cb.reportValidity();return}
+busy($('#cbtn'),'Checking…',async()=>{try{await authVerify(codePhone,cb.code.value.trim());closeCode();f.reset();await showIn()}catch(x){say($('#cmsg'),'bad',x.message)}})}
+$('#smsin').onclick=e=>{e.preventDefault();const p=f.phone.value.trim()
+if(!/^9[78][0-9]{8}$/.test(p)){f.phone.focus();say(msg,'bad','Type your phone number first.');return}
+if(!LIVE){say(msg,'good','Demo mode: an SMS code would be sent to '+p+'.');return}
+busy(btn,'Sending…',async()=>{try{await authSendCode(p);askCode('login',p)}catch(x){say(msg,'bad',x.message)}})}
+f.onsubmit=e=>{e.preventDefault();if(!f.checkValidity()){f.reportValidity();return}
+const d=Object.fromEntries(new FormData(f));for(const k in d)d[k]=d[k].trim()
+const cred=how==='phone'?{phone:d.phone}:{email:d.email}
+if(!LIVE){say(msg,'good','Demo mode: details are correct, but accounts are not connected yet.');return}
+busy(btn,'Please wait…',async()=>{try{
+ if(tab==='up'){const r=await authSignUp(cred,f.password.value,{name:d.name,phone:d.phone,city:d.city})
+  if(r==='code')askCode('signup',d.phone)
+  else if(r==='email'){tab='in';how='email';paint();f.email.value=d.email;say(msg,'good','Account made! Open the link we emailed to '+d.email+', then sign in here.')}
+  else{f.reset();await showIn()}}
+ else{await authSignIn(cred,f.password.value);f.reset();await showIn()}}
+catch(x){say(msg,'bad',x.message)}})}
+const KIND={restaurant:'Restaurant',hotel:'Hotel',homestay:'Homestay',rider:'Rider'},WHAT={food:'Food order',room:'Room booking',ride:'Ride'}
+const date=s=>new Date(s).toLocaleDateString('en-GB',{day:'numeric',month:'short'})
+async function showIn(){
+$('#out').hidden=true;$('#in').hidden=false
+const s=getSession(),me=await dbMe()
+if(!getSession())return showOut()
+$('#finish').hidden=me!==null;if(me===null){$('#in').hidden=true;const pf=$('#pf');if(!pf.name.value)pf.name.value=s.user.meta.full_name||s.user.meta.name||'';return}
+$('#hello').textContent='Namaste, '+(me?.name||s.user.meta.name||'friend')+'!'
+$('#who').textContent=[s.user.email,me?.phone||(s.user.phone||'').replace(/^977/,''),me?.city].filter(Boolean).join(' · ')
+$('#biz').innerHTML=''
+if(me&&me.role!=='customer'){const b=await dbMyBusinesses()||[]
+ $('#biz').innerHTML='<h2 style="margin-top:22px">My business</h2>'+(b.map(x=>'<div class="row"><div><b>'+esc(x.business_name)+'</b><br><span>'+esc(KIND[x.kind]||x.kind)+' · sent '+date(x.created_at)+'</span></div><span class="tag '+esc(x.status)+'">'+esc({new:'Waiting',called:'We called',approved:'Approved',rejected:'Not approved'}[x.status]||x.status)+'</span></div>').join('')||'<p class="note">No application found.</p>')}
+const o=await dbMyOrders()
+$('#orders').innerHTML=o===null?'<p class="note">Could not load. Refresh to try again.</p>':o.length?o.map(x=>'<div class="row"><div><b>'+esc(WHAT[x.kind]||x.kind)+'</b> · Rs. '+esc(x.total)+'<br><span>'+date(x.created_at)+' · '+esc(x.details?.room||x.details?.vehicle||(x.details?.items||[]).map(i=>i.qty+'× '+i.name).join(', '))+'</span></div><span class="tag">'+esc(x.status)+'</span></div>').join(''):'<p class="note">No orders yet. <a href="index.html">Order something →</a></p>'}
+function showOut(){$('#in').hidden=true;$('#finish').hidden=true;$('#out').hidden=false}
+$('#pf').onsubmit=e=>{e.preventDefault();const pf=e.target;if(!pf.checkValidity()){pf.reportValidity();return}
+const d=Object.fromEntries(new FormData(pf));for(const k in d)d[k]=d[k].trim()
+busy($('#pbtn'),'Saving…',async()=>{try{await dbSaveProfile(d);await showIn()}catch(x){say($('#pmsg'),'bad',x.message)}})}
+$('#signout').onclick=async()=>{await authSignOut();showOut();tab='in';paint()}
+if(LIVE)authFromHash().then(got=>{if(got||getSession())showIn()}).catch(x=>say(msg,'bad',x.message))
+</script></html>

@@ -1,0 +1,217 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>JD Go Kanchanpur | Food, rides & rooms</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fafaf6;color:#142f26;font:16px Arial,sans-serif}main,header{width:min(1180px,92%);margin:auto}header,nav,button,.row,.tag{display:flex;align-items:center;gap:9px}header,.row{justify-content:space-between}header{padding:22px 0}strong{font:bold 32px Arial;letter-spacing:-2px}strong i{color:#338351}button,input,select{font:inherit;color:inherit;border:none;border-radius:30px;padding:14px 20px}button{cursor:pointer;font-weight:bold;background:transparent;justify-content:center;font-size:15px}button:hover{filter:brightness(.92);background-color:#e4ebdf}nav{background:#edf0e9;padding:5px;border-radius:40px;gap:2px}.active,.dark,.dark:hover,.active:hover{background:#123e30;color:white}svg{width:21px;height:21px;flex:none}.outline{border:1px solid #ced7cd}section{display:grid;grid-template-columns:50% 50%;background:#103d30;color:white;border-radius:30px;overflow:hidden}article{padding:clamp(32px,4vw,62px)}small{font:bold 12px Arial;letter-spacing:2px;color:#cef883}h1{font-size:clamp(44px,5.2vw,76px);letter-spacing:-.06em;line-height:1;margin:22px 0 16px}em{font-style:normal;color:#cef883}p{line-height:1.5;color:#d8e4dc;margin:0 0 26px}aside{position:relative}aside img{position:absolute;height:100%;width:100%;object-fit:cover}.tag{position:absolute;bottom:22px;left:22px;background:white;padding:12px 17px;color:#173528;border-radius:30px;font-size:14px;font-weight:bold}.lime,.lime:hover{background:#cef883;padding:16px 24px}h2{font-size:32px;letter-spacing:-1.3px;margin:36px 0 20px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}.card{display:block;text-align:left;padding:0;overflow:hidden;border-radius:21px;background:white;border:1px solid #e1e5dd;position:relative;transition:.2s}.card:hover{transform:translateY(-4px);background:white;filter:none;box-shadow:0 8px 20px #123e3015}.card img{width:100%;aspect-ratio:1.55;object-fit:cover;display:block}.card .row{padding:17px 15px 6px;font-size:18px}.card span{display:block;padding:0 15px 18px;color:#607068;font-weight:400;font-size:14px}.card b{position:absolute;top:12px;right:12px;background:white;padding:6px 10px;border-radius:22px;font-size:13px}footer{padding:32px 0;color:#627269;font-size:14px}dialog{width:min(450px,94%);padding:26px;border:0;border-radius:24px;color:inherit;max-height:90dvh}dialog::backdrop{background:#09241ec2}dialog h2{margin:0;font-size:25px}dialog p{color:#51665b;margin:14px 0}input,select{width:100%;border:1px solid #ccd6cc;border-radius:12px;margin:6px 0 16px;background:white}label{font-size:14px;font-weight:bold}form button{width:100%}hr{border:1px solid #eef1eb}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}header{flex-wrap:wrap}nav{order:3;width:100%}nav button{flex:1;padding:12px 4px}section{grid-template-columns:1fr}aside{height:220px}article{padding:28px}h1{margin:14px 0}h2{font-size:26px}.grid{gap:10px}.card .row{font-size:16px;padding:12px 10px 6px}.card span{padding:0 10px 12px;font-size:13px}.card img{aspect-ratio:1.15}.outline{padding:10px 15px}}
+body{background:#fffcf6;color:#30201c}section,.dark,.active,.active:hover,.dark:hover{background:#411912}em,small{color:#ffbd71}article p{color:#ffe7d6}.lime,.lime:hover{background:#ff693d;color:#251008}strong i{color:#eb4920}nav{background:#f4eee6}button:hover{background:#ffe5d6}h1{font-size:clamp(40px,4.65vw,68px)}.tile{display:block;background-image:url(images/menu.png);background-size:300% auto;aspect-ratio:1.55}.hero{background-size:300% auto;width:100%;height:100%;position:absolute;aspect-ratio:auto}.tag{color:#411912}.tools{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:32px 0 18px;flex-wrap:wrap}.tools h2{margin:0}#search{max-width:320px;margin:0;border-radius:30px}#filters{display:flex;overflow:auto;gap:8px;margin-bottom:20px}#filters button{white-space:nowrap;border:1px solid #eaded4;padding:10px 18px}.card span{color:#92442a}.card b{color:#542a19}.card{border-color:#eee1d6}#area{width:auto;margin:0;background:transparent;border:0;font-weight:bold;padding:10px 0;font-size:14px}.map{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:0 0 15px}.map a,.map button{font-size:14px;color:#a43112;font-weight:bold;padding:5px 0}.map button{text-decoration:underline}iframe{width:100%;height:195px;border:0;border-radius:16px}#status{font-size:13px} [hidden]{display:none!important}
+@media(max-width:850px){.tile:not(.hero){aspect-ratio:1.45} aside{height:auto;aspect-ratio:1.5}#area{max-width:37%;font-size:12px}#orders{font-size:12px;padding:9px}strong{font-size:26px}#search{max-width:none}.tools{margin-top:22px}small{font-size:10px}}
+main.riding>section,main.riding>.tools,main.riding>#filters,main.riding>.grid{display:none}
+.banner{background:linear-gradient(90deg,#291008ed,transparent 70%),url(images/rides.png) center 56%/cover;border-radius:26px;padding:50px;color:white}
+.banner h1{margin:15px 0 0;font-size:clamp(44px,5vw,74px)}
+#trip{display:grid;grid-template-columns:1fr 1.12fr;gap:20px;margin-top:20px}
+.panel{background:white;border:1px solid #eee1d6;border-radius:22px;padding:25px;min-width:0}
+.panel h2{font-size:24px;margin:0 0 20px;letter-spacing:-1px}
+.panel p{color:#725d54;font-size:14px;margin:14px 0}
+#trip button{width:auto}
+.route{position:relative;padding-right:46px;background:#faf6f1;border-radius:16px}
+.route label{display:block;padding:14px 0 10px;margin-left:35px;font-size:12px;color:#865443;position:relative}
+.route label:first-child{border-bottom:1px solid #dfd6cf}
+.route label:before{content:"";position:absolute;left:-22px;top:32px;width:9px;height:9px;border:2px solid #25865b;border-radius:50%}
+.route label+label:before{border-color:#ed542a;border-radius:3px}
+.route input{padding:7px 0 3px;margin:0;border:0;border-radius:0;background:transparent;color:#321e17}
+#trip #swap{position:absolute;right:8px;top:calc(50% - 18px);background:white;border:1px solid #eadcd3;width:36px;height:36px;font-size:21px;padding:0}
+#trip .vehicle{width:100%;border:1px solid #eadfd8;border-radius:15px;margin:8px 0;padding:13px;text-align:left;justify-content:start;gap:15px}
+.vehicle svg{width:48px;height:32px;color:#8e4231}
+.vehicle span{flex:1}.vehicle i{display:block;font:13px Arial;color:#735f57;margin-top:4px}
+.vehicle[aria-pressed=true]{background:#fff2e8;border-color:#ec572b;box-shadow:inset 0 0 0 1px #ec572b}
+#trip #confirm{background:#421a12;color:white;width:100%;margin-top:16px}
+#trip .map{margin:10px 0;justify-content:space-between}
+#trip .map button{margin:0}
+main{padding-bottom:90px}
+.hbtns{display:flex;gap:8px}@media(max-width:850px){.hbtns .outline{font-size:12px;padding:9px}}
+.noimg{aspect-ratio:1.55;background:#f4eee6}.err{color:#b3261e;font-weight:bold}footer a{color:#a43112;font-weight:bold}button:disabled{opacity:.6;cursor:wait}
+form .map button,.qty button{width:auto}.qty button{width:34px}
+#cartbar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:min(560px,92%);background:#411912;color:#fff;border-radius:40px;padding:15px 24px;justify-content:space-between;box-shadow:0 10px 30px #41191255;z-index:5}
+#cartbar:hover{background:#5a2418;filter:none}
+.line{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #f1e8e0}
+.line div{min-width:0}.line small{display:block;color:#735f57;font:13px Arial;letter-spacing:0}
+.qty{display:flex;align-items:center;gap:6px;flex:none}.qty button{border:1px solid #eadcd3;width:34px;height:34px;padding:0;border-radius:50%}
+.sum{display:flex;justify-content:space-between;font-size:14px;margin:6px 0}.sum.big{font-weight:bold;font-size:17px;margin-bottom:16px}
+.card .info{padding:0 15px 18px;margin-top:-10px;font-size:13px;color:#735f57}
+.card b.in{background:#ff693d;color:#251008}
+@media(max-width:850px){.card .info{padding:0 10px 12px}}
+@media(max-width:800px){#trip{grid-template-columns:1fr;gap:12px;margin-top:12px}.panel{padding:16px}.banner{padding:22px 18px 135px;background:linear-gradient(#28140cbb,transparent 75%),url(images/rides.png) 88% bottom/cover}.banner h1{font-size:34px}.vehicle svg{width:35px}#trip .vehicle{gap:8px;font-size:14px;padding:10px}}
+</style>
+<header><strong>JD<i>Go</i></strong><select id="area" aria-label="Service area"><option>Mahendranagar</option><option>Dodhara Chandani</option><option>Jhalari</option><option>Belauri</option><option>Dhangadhi</option></select><nav></nav><span class="hbtns"><button class="outline" onclick="historyList()" id="orders"></button><button class="outline" id="acct" onclick="location.href='account.html'"></button></span></header>
+<main><div id="rides" hidden></div><section><article></article><aside></aside></section><div class="tools"><h2 id="heading"></h2><input type="search" id="search" placeholder="Search dishes…" aria-label="Search dishes"></div><div id="filters"></div><div class="grid"></div><footer>JD Go &nbsp; · &nbsp; <span id="mode"></span> &nbsp; · &nbsp; <a href="partner.html">List your restaurant, hotel or bike →</a></footer></main>
+<button id="cartbar" hidden onclick="checkout()"></button>
+<script src="db/config.js"></script><script src="db/api.js"></script>
+<dialog><div class="row"><h2 id="title"></h2><button aria-label="Close" onclick="modal.close()">✕</button></div><div id="body"></div></dialog>
+<script>
+const $=s=>document.querySelector(s),modal=$('dialog'),box=$('#body')
+const icon=i=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+['M3 3v6q3 5 6 0V3M6 3v18M19 21V3q-6 3-5 11h5','M3 18v-7l3-6h12l3 6v7H3m0-7h18M6 14h1m10 0h1M5 18v2m14-2v2','M2 20V5m0 12h20v3m0-3v-6q0-2-2-2h-9v8M5 9h3v4H5z','M3 12a9 9 0 1 0 3-7L3 8m0-5v5h5m4-1v6l4 2','M4 12h16m-6-6 6 6-6 6','M12 3a9 9 0 1 0 .01 0M12 7v5l3 2','M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8m-8 9q1-6 8-6t8 6'][i]+'"/></svg>'
+const data=[
+['Food','कञ्चनपुर   /   KANCHANPUR, NEPAL','Local flavours.<br><em>At your door.</em>','From steaming momos to Tharu dhikri, explore the tastes of Kanchanpur.','Order food','Explore the menu','Chicken Momo · Rs. 180',['Chicken Momo','Dal Bhat Thali','Veg Chow Mein','Chicken Biryani','Pani Puri','Chilli Chicken','Sel Roti','Tharu Dhikri','Samosa','Classic Burger','Margherita Pizza','Garden Salad'],[180,250,120,320,80,280,60,150,50,220,450,160]],
+['Rides','RIDE BOOKING','Your ride.<br><em>On demand.</em>','Choose a car and tell us where you’re going.','Book a ride','Choose your ride','5–10 min pickup',['City','Premium','Family SUV','Comfort'],[250,750,600,400]],
+['Rooms','HOTELS & HOMESTAYS','Check in.<br><em>Chill out.</em>','Hotels and homestays for your next stay in Kanchanpur.','Find a room','Rooms in Kanchanpur','Kanchanpur, Nepal',['Garden View Homestay','City Double Room','Family Suite','Deluxe King Room'],[1800,1500,4200,2600]]]
+// rooms: type, max guests, amenities
+const roomInfo=[['Homestay',2,'Home-cooked food · Wi-Fi · Garden'],['Hotel',2,'Wi-Fi · Hot water · Parking'],['Hotel',4,'AC · Breakfast · Hot water'],['Hotel',2,'AC · Wi-Fi · Breakfast']]
+const FEE=50,phone='<label>Phone<input required name="Phone" type="tel" inputmode="numeric" pattern="9[78][0-9]{8}" title="10-digit Nepali mobile, e.g. 98XXXXXXXX" placeholder="98XXXXXXXX"></label>'
+let cart=JSON.parse(localStorage.getItem('jdgoCart')||'{}')
+let foodTypes=['Nepali','Nepali','Noodles','Rice','Snacks','Chicken','Snacks','Nepali','Snacks','More','More','More'],biz={0:[],2:[]},imgs={0:null,2:null}
+const city=()=>$('#area').value==='Dhangadhi'?'Dhangadhi':'Mahendranagar',district=()=>city()==='Dhangadhi'?'Kailali':'Kanchanpur'
+// send a request to the database (live mode); shows the error above the button and keeps the form if it fails
+async function send(f,row){let btn=f.querySelector('.dark,#confirm'),old=btn.textContent,err=f.querySelector('.err')
+if(!err){err=document.createElement('p');err.className='err';err.setAttribute('role','alert');btn.before(err)}
+err.textContent='';btn.disabled=true;btn.textContent='Sending…'
+try{await dbSend('requests',row);return true}catch(x){err.textContent=x.message;return false}finally{btn.disabled=false;btn.textContent=old}}
+// live mode: replace sample dishes/rooms with approved listings for this city
+// live mode never shows the sample menu: empty -> "Loading…" -> real rows, or "Tap to retry"
+let loadState='',loadId=0
+function clearLive(){data[0][7]=[];data[0][8]=[];data[2][7]=[];data[2][8]=[];roomInfo.length=0;foodTypes=[];biz={0:[],2:[]};imgs={0:[],2:[]}}
+async function loadListings(){if(!LIVE)return;const id=++loadId;clearLive();loadState='loading';if(mode!==1)render(mode)
+const rows=await dbListings(city()).catch(()=>null);if(id!==loadId)return
+if(!rows){loadState='fail';if(mode!==1)render(mode);return}
+loadState='ok'
+const f=rows.filter(r=>r.kind==='food'),r=rows.filter(r=>r.kind==='room'),sig=city()+f.map(x=>x.id).join()
+data[0][7]=f.map(x=>x.name);data[0][8]=f.map(x=>x.price);foodTypes=f.map(x=>x.type);biz[0]=f.map(x=>x.business_name);imgs[0]=f.map(x=>x.image_url)
+data[2][7]=r.map(x=>x.name);data[2][8]=r.map(x=>x.price);roomInfo.splice(0,roomInfo.length,...r.map(x=>[x.type,x.max_guests||2,x.details||'']));biz[2]=r.map(x=>x.business_name);imgs[2]=r.map(x=>x.image_url)
+if(localStorage.getItem('jdgoCartSig')!==sig){cart={};saveCart();localStorage.setItem('jdgoCartSig',sig)}
+if(mode!==1)render(mode)}
+
+let mode=0,records=JSON.parse(localStorage.getItem('jdgoNepal')||'[]')
+function tile(m,i,hero=false){
+if(imgs[m]&&!hero)return imgs[m][i]?'<img alt="" src="'+esc(imgs[m][i])+'">':'<div class="noimg"></div>'
+if(!m&&i<9)return '<div class="tile '+(hero?'hero':'')+'" style="background-position:'+i%3*50+'% '+[7,50,93][Math.floor(i/3)]+'%"></div>'
+return '<img alt="" src="images/'+(m?4*m+i:[0,1,3][i-9])+'.jpg">'}
+function render(m){
+mode=m;let [name,label,hero,desc,cta,head,time,names,prices]=data[m]
+$('nav').innerHTML=data.map(([n],i)=>'<button onclick="render('+i+')" class="'+(i===m?'active':'')+'">'+icon(i)+n+'</button>').join('')
+$('main').classList.toggle('riding',m===1)
+$('#rides').hidden=m!==1
+$('#cartbar').hidden=m!==0
+if(m===1){ridePage();return}
+$('#orders').innerHTML=icon(3)+' My activity'
+$('article').innerHTML='<small>'+label+'</small><h1>'+hero+'</h1><p>'+desc+'</p><button class="lime" onclick="$(\'.tools\').scrollIntoView({behavior:\'smooth\'})">'+cta+icon(4)+'</button>'
+$('aside').innerHTML=tile(m,0,true)+'<div class="tag">'+(m?icon(5):'')+time+'</div>'
+$('#heading').textContent=head
+let search=$('#search'),filters=$('#filters'),category='All'
+search.value='';search.placeholder=m?'Search rooms…':'Search dishes…';search.setAttribute('aria-label',search.placeholder)
+let types=m?roomInfo.map(r=>r[0]):foodTypes
+let cats=m?['All','Hotel','Homestay','Under Rs. 2000']:['All','Nepali','Snacks','Rice','Noodles','Chicken','More']
+function draw(){
+filters.innerHTML=cats.map(c=>'<button class="'+(category===c?'active':'')+'">'+c+'</button>').join('')
+let q=search.value.trim().toLowerCase()
+let ok=i=>(category==='All'||types[i]===category||(category==='Under Rs. 2000'&&prices[i]<2000)||(!m&&names[i].includes(category)))&&names[i].toLowerCase().includes(q)
+$('.grid').innerHTML=names.map((n,i)=>!ok(i)?'':'<button class="card" onclick="'+(m?'book':'add')+'('+i+')">'+tile(m,i)+(m?'<b>Book</b>':'<b class="'+(cart[i]?'in':'')+'">'+(cart[i]?cart[i]+' in cart':'＋ Add')+'</b>')+'<div class="row">'+esc(n)+icon(4)+'</div><span>Rs. '+prices[i]+(m?' per night · '+esc(roomInfo[i][0])+' · up to '+roomInfo[i][1]+' guests':' · '+(biz[0][i]?esc(biz[0][i]):'20–30 min'))+'</span>'+(m?'<span class="info">'+esc((biz[2][i]?biz[2][i]+' · ':'')+roomInfo[i][2])+'</span>':'')+'</button>').join('')||(!names.length&&loadState==='loading'?'<p style="color:inherit">Loading…</p>':!names.length&&loadState==='fail'?'<button class="outline" onclick="loadListings()">Couldn’t load. Tap to retry.</button>':!names.length?'<p style="color:inherit">Coming soon in '+esc(city())+'. <a href="partner.html">Own a '+(m?'hotel':'restaurant')+'? Join JD Go →</a></p>':m?'No rooms found. Try another filter.':'No dishes found. Try another search.')
+cartBar()
+}
+window.redraw=draw
+filters.onclick=e=>{if(e.target.tagName==='BUTTON'){category=e.target.textContent;draw()}}
+search.oninput=draw;draw()
+}
+function show(t,html){$('#title').textContent=t;box.innerHTML=html;prefill(box);modal.showModal()}
+// signed-in customers: fill phone and name for them
+function prefill(root){const pr=LIVE&&getSession()&&cachedProfile();if(!pr)return;root.querySelectorAll('input[name=Phone]').forEach(i=>{if(!i.value)i.value=pr.phone});const n=root.querySelector('input[name="Your name"]');if(n&&!n.value)n.value=pr.name}
+function book(i){
+let d=data[mode],today=new Date();today.setMinutes(today.getMinutes()-today.getTimezoneOffset())
+let date='date" min="'+today.toISOString().slice(0,10)
+let field=(label,type='text',extra='pattern=".*\\S.*"')=>'<label>'+label+'<input required name="'+label+'" type="'+type+'" '+extra+'></label>'
+show(d[4],'<p>'+(LIVE?'The hotel calls you to confirm. Pay at the hotel.':'Demo only. No real order or payment.')+'</p><form><label>Choose an option<select name="choice">'+d[7].map((n,j)=>'<option value="'+j+'" '+(j===i?'selected':'')+'>'+esc(n)+' · Rs. '+d[8][j]+'</option>').join('')+'</select></label>'+[field('Delivery address')+'<div class="map"><button type="button" id="preview">Show map</button><a target="_blank" rel="noopener" id="maps">Google Maps ↗</a><button type="button" id="gps">Use my location</button><span id="status"></span><iframe hidden title="Google Maps delivery preview"></iframe></div>'+field('Quantity','number','min="1" max="20" value="1"'),field('Pickup')+field('Destination'),field('Your name','text','pattern=".*\\S.*" maxlength="60" autocomplete="name"')+phone+field('Check-in',date,'')+field('Check-out',date,'')+field('Guests','number','min="1" max="4" value="1"')][mode]+'<p id="total"></p><button class="dark">'+(LIVE?'Send booking request':'Save demo request')+'</button></form>')
+let f=$('form'),amount,area=$('#area').value
+f.insertAdjacentHTML('afterbegin','<p>'+area+', '+district()+' · Nepal</p>')
+if(mode===0)mapTools(f,area)
+function calc(){let a=Object.fromEntries(new FormData(f)),q=a.Quantity||1
+if(mode===2){q=(Date.parse(a['Check-out'])-Date.parse(a['Check-in']))/86400000;f.elements['Check-out'].setCustomValidity(q<=0?'Choose a later checkout date.':'');let max=roomInfo[a.choice][1];f.elements.Guests.setCustomValidity(+a.Guests>max?'This room fits up to '+max+' guests.':'')}
+amount=d[8][a.choice]*q;$('#total').textContent=amount>0?(mode===1?'Estimated fare':'Total')+' Rs. '+amount:'Select your stay dates'}
+f.oninput=calc;calc()
+f.onsubmit=async e=>{e.preventDefault();calc();let {choice,...info}=Object.fromEntries(new FormData(f))
+if(LIVE&&!await send(f,{kind:'room',city:city(),name:info['Your name'],phone:info.Phone,total:amount,details:{area,room:d[7][choice],hotel:biz[2][choice]||null,checkin:info['Check-in'],checkout:info['Check-out'],guests:+info.Guests}}))return
+records.unshift([d[7][choice]+' · Rs. '+amount,area+' · '+Object.entries(info).map(x=>x.join(' — ')).join(' · ')]);save();historyList(LIVE?'Booking sent. The hotel will call you to confirm.':'Demo request saved')}
+}
+function save(){localStorage.setItem('jdgoNepal',JSON.stringify(records))}
+const mapHTML='<div class="map"><button type="button" id="preview">Show map</button><a target="_blank" rel="noopener" id="maps">Google Maps ↗</a><button type="button" id="gps">Use my location</button><span id="status"></span><iframe hidden title="Google Maps delivery preview"></iframe></div>'
+function mapTools(f,area){
+const q=s=>f.querySelector(s)
+let address=f.elements['Delivery address'],frame=q('iframe'),link=q('#maps'),status=q('#status')
+function update(preview=false){
+let val=address.value.trim(),s=encodeURIComponent(/^-?[0-9.]+, *-?[0-9.]+$/.test(val)?val:[val,area,district(),'Nepal'].filter(Boolean).join(', '))
+link.href='https://www.google.com/maps/search/?api=1&query='+s
+frame.hidden=!preview
+if(preview)frame.src='https://maps.google.com/maps?q='+s+'&z=15&output=embed'
+}
+update();address.placeholder='Street, ward or nearby landmark'
+address.oninput=()=>{update();status.textContent=''}
+q('#preview').onclick=()=>update(true)
+q('#gps').onclick=()=>{status.textContent='Locating…';navigator.geolocation.getCurrentPosition(pos=>{address.value=pos.coords.latitude.toFixed(6)+', '+pos.coords.longitude.toFixed(6);status.textContent='Check your pin before saving.';update(true)},()=>status.textContent='Location unavailable. Enter your address above.',{timeout:9000,enableHighAccuracy:true})}
+}
+// food cart
+function saveCart(){localStorage.setItem('jdgoCart',JSON.stringify(cart))}
+function add(i,d=1){cart[i]=Math.min(20,(cart[i]||0)+d);if(cart[i]<=0)delete cart[i];saveCart();if(mode===0)redraw()}
+function cartInfo(){let [, , , , , , ,names,prices]=data[0],items=Object.keys(cart).filter(i=>names[i]!==undefined).map(i=>[names[i],prices[i],cart[i],i]),sub=items.reduce((s,x)=>s+x[1]*x[2],0);return {items,sub,count:items.reduce((s,x)=>s+x[2],0)}}
+function cartBar(){let {count,sub}=cartInfo(),bar=$('#cartbar');bar.hidden=mode!==0||!count;bar.innerHTML='<span>'+count+' item'+(count>1?'s':'')+' · Rs. '+sub+'</span><span>View cart →</span>'}
+function checkout(){
+let area=$('#area').value
+show('Your order','<p>'+area+', '+district()+' · '+(LIVE?'Pay cash when your food arrives.':'Demo only. No real order or payment.')+'</p><div id="lines"></div><form><label>Delivery address<input required name="Delivery address" pattern=".*\\S.*" maxlength="120"></label>'+mapHTML+phone+'<label>Note for the kitchen (optional)<input name="Note" maxlength="120" placeholder="Less spicy, no onion…"></label><div id="sums"></div><button class="dark">'+(LIVE?'Place order':'Place demo order')+'</button></form>')
+let f=$('dialog form'),lines=$('#lines')
+mapTools(f,area)
+function paint(){
+let {items,sub}=cartInfo()
+if(!items.length){modal.close();return}
+lines.innerHTML=items.map(([n,p,c,i])=>'<div class="line"><div>'+esc(n)+'<small>Rs. '+p+' each</small></div><div class="qty"><button type="button" aria-label="Remove one '+esc(n)+'" data-i="'+i+'" data-d="-1">−</button><b>'+c+'</b><button type="button" aria-label="Add one '+esc(n)+'" data-i="'+i+'" data-d="1">+</button></div></div>').join('')
+$('#sums').innerHTML='<div class="sum"><span>Food</span><span>Rs. '+sub+'</span></div><div class="sum"><span>Delivery</span><span>Rs. '+FEE+'</span></div><div class="sum big"><span>Total (cash on delivery)</span><span>Rs. '+(sub+FEE)+'</span></div>'
+}
+lines.onclick=e=>{let b=e.target.closest('button');if(b){add(b.dataset.i,+b.dataset.d);paint()}}
+paint()
+f.onsubmit=async e=>{e.preventDefault();let {items,sub}=cartInfo(),a=Object.fromEntries(new FormData(f))
+if(LIVE&&!await send(f,{kind:'food',city:city(),phone:a.Phone,total:sub+FEE,details:{area,address:a['Delivery address'],note:a.Note||null,items:items.map(([n,p,c,i])=>({name:n,restaurant:biz[0][i]||null,price:p,qty:c}))}}))return
+records.unshift(['Food order · Rs. '+(sub+FEE),area+' · '+items.map(x=>x[2]+'× '+x[0]).join(', ')+' · '+Object.entries(a).filter(x=>x[1]).map(x=>x.join(' — ')).join(' · ')])
+save();cart={};saveCart();redraw();historyList(LIVE?'Order sent. We will call you to confirm.':'Demo order saved')}
+}
+function historyList(t='My activity'){show(t,'<p>'+ (records.length?(LIVE?'Your recent requests on this phone.':'Saved on this device only. No requests were sent.'):'Nothing yet.')+'</p>');records.forEach(([name,details],i)=>{let div=document.createElement('div');div.innerHTML='<hr><b></b><p></p><button class="outline">Remove</button>';div.querySelector('b').textContent=name;div.querySelector('p').textContent=details;div.querySelector('button').onclick=()=>{records.splice(i,1);save();historyList()};box.append(div)})}
+function ridePage(){
+if(LIVE){$('#rides').innerHTML='<div class="banner"><small>JD GO RIDES</small><h1>Rides<br><em>coming soon.</em></h1></div><div class="panel" style="margin-top:20px"><h2>Bike, car and auto rides</h2><p>We are signing up riders in '+esc(city())+' first.</p><a href="partner.html" style="color:#a43112;font-weight:bold">Have a bike, car or auto? Join as a rider →</a></div>';return}
+const vehicles=[
+['Bike','1 rider',80,'<circle cx="10" cy="25" r="7"/><circle cx="46" cy="25" r="7"/><path d="M10 25l12-11h11l-9 11H10m36 0L36 5h-6M5 12h14l4 4m1 9h7l9-12h4M23 14q6-9 14-3"/>'],
+['Auto rickshaw','3 passengers',150,'<circle cx="11" cy="26" r="5"/><circle cx="45" cy="26" r="5"/><path d="M6 23V7h29l9 13H32v6H16M8 18h24V7M19 8v10M4 7h34"/>'],
+['Car','4 passengers',280,'<path d="M5 26V15l9-1 8-8h16l8 9 7 3v8h-5m-10 0H19M14 14h31M30 6v8"/>'],
+['Jeep','6 passengers',480,'<path d="M3 26V6h34l7 9 9 2v9h-5m-10 0H19M4 15h40M16 6v9M28 6v9"/>']]
+$('#rides').innerHTML=`<div class="banner"><small>कञ्चनपुर &nbsp; / &nbsp; KANCHANPUR</small><h1>Where to<br><em>today?</em></h1></div>
+<form id="trip"><div class="panel"><h2>Plan your trip</h2>
+<div class="route"><label>Pickup<input id="from" required placeholder="Enter pickup point" list="places"></label><label>Destination<input id="to" required placeholder="Where are you going?" list="places"></label><button type="button" title="Swap locations" id="swap">⇅</button></div>
+<datalist id="places"><option>Mahendranagar Bus Park</option><option>Mahakali Hospital</option><option>Dodhara Chandani Bridge</option><option>Jhalari</option><option>Belauri</option><option>Shuklaphanta National Park</option></datalist>
+<div class="map"><button type="button" id="locate">◎ Use my location</button><a id="routeLink" target="_blank" rel="noopener">Google Maps ↗</a></div>
+<p id="hint" role="status">Enter both stops to check directions in Google Maps.</p>
+<iframe hidden title="Destination on Google Maps"></iframe></div>
+<div class="panel"><h2>Choose your ride</h2><div id="choices"></div><p>Sample fares in Nepali rupees. Prices are fixed for this demo.</p>${phone}<button id="confirm"></button></div></form>`
+let from=$('#from'),to=$('#to'),trip=$('#trip'),hint=$('#hint'),selected=0;prefill(trip)
+from.value=$('#area').value
+function choose(i){
+selected=i
+$('#choices').innerHTML=vehicles.map(([name,seats,fare,path],j)=>`<button class="vehicle" type="button" aria-pressed="${j===i}" data-index="${j}"><svg viewBox="0 0 56 36" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round">${path}${j>1?'<circle cx="14" cy="26" r="5"/><circle cx="43" cy="26" r="5"/>':''}</svg><span>${name}<i>${seats}</i></span>Rs. ${fare} ${i===j?'●':'○'}</button>`).join('')
+$('#confirm').textContent=(LIVE?'Request ':'Save ')+vehicles[i][0].toLowerCase()+' ride · Rs. '+vehicles[i][2]
+}
+choose(0)
+$('#choices').onclick=e=>{let btn=e.target.closest('button');if(btn){choose(+btn.dataset.index);$('#choices').children[selected].focus({preventScroll:true})}}
+function route(){
+let a=from.value.trim(),b=to.value.trim(),q=x=>encodeURIComponent(/^-?[0-9.]+, *-?[0-9.]+$/.test(x)?x:x+', '+district()+', Nepal')
+from.setCustomValidity(a?'':'Enter a pickup point')
+to.setCustomValidity(!b?'Enter a destination':a.toLowerCase()===b.toLowerCase()?'Choose a different destination':'')
+$('#routeLink').href='https://www.google.com/maps/'+(a&&b?'dir/?api=1&origin='+q(a)+'&destination='+q(b)+'&travelmode=driving':'search/?api=1&query='+q(a||b||$('#area').value))
+hint.textContent=a&&b?'Check your driving route in Google Maps before saving.':'Enter both stops to check directions in Google Maps.'
+}
+route();trip.oninput=route
+$('#swap').onclick=()=>{[from.value,to.value]=[to.value,from.value];route()}
+$('#locate').onclick=()=>{hint.textContent='Locating…';navigator.geolocation.getCurrentPosition(p=>{from.value=p.coords.latitude.toFixed(6)+', '+p.coords.longitude.toFixed(6);route()},()=>hint.textContent='Location unavailable. Type your pickup point.',{timeout:9000})}
+trip.onsubmit=async e=>{e.preventDefault();let [name,,fare]=vehicles[selected],a=from.value.trim(),b=to.value.trim()
+if(LIVE&&!await send(trip,{kind:'ride',city:city(),phone:trip.elements.Phone.value,total:fare,details:{vehicle:name,from:a,to:b}}))return
+records.unshift([name+' ride · Rs. '+fare,a+' → '+b]);save();historyList(LIVE?'Ride requested. A rider will call you.':'Demo ride saved')}
+}
+$('#area').onchange=()=>{loadListings();if(mode===1&&LIVE)ridePage();else if(mode===1){$('#from').value=$('#area').value;$('#from').dispatchEvent(new Event('input',{bubbles:true}))}}
+$('#mode').textContent=LIVE?'Pay cash on delivery or at the hotel.':'Demo only. Requests stay on this device. No payments or real bookings.'
+{const pr=LIVE&&getSession()&&cachedProfile();$('#acct').innerHTML=icon(6)+(pr?esc(pr.name.split(' ')[0]):'Sign in')}
+render(0);loadListings()
+if(location.hash==='#rides')render(1)
+</script></html>
+
+
+
