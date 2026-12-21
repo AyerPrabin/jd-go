@@ -12,7 +12,7 @@ function keepSession(j) {
   const s = { access_token: j.access_token, refresh_token: j.refresh_token, expires_at: j.expires_at || Math.floor(Date.now() / 1000) + (j.expires_in || 3600), user: { id: j.user?.id, email: j.user?.email, phone: j.user?.phone, meta: j.user?.user_metadata || {} } }
   localStorage.setItem(SKEY, JSON.stringify(s)); return s
 }
-function forget() { localStorage.removeItem(SKEY); localStorage.removeItem('jdgoProfile') }
+function forget() { ['jdgoProfile', 'jdgoNepal', 'jdgoCart', 'jdgoCartSig', SKEY].forEach(k => localStorage.removeItem(k)) }
 
 async function authCall(path, body) {
   const r = await fetch(JDDB.url + '/auth/v1/' + path, { method: 'POST', headers: { apikey: JDDB.key, 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
@@ -58,11 +58,15 @@ async function headers() { return { apikey: JDDB.key, Authorization: 'Bearer ' +
 // Which login types are switched on (config.js). Phone needs a JD Go SMS account, Google needs a Google OAuth client.
 const FEAT = { sms: LIVE && !!JDDB.sms, google: LIVE && !!JDDB.google }
 // Google (or other) sign-in: Supabase sends the person back here with the tokens in the URL hash
-function authOAuth(provider) { location.href = JDDB.url + '/auth/v1/authorize?provider=' + provider + '&redirect_to=' + encodeURIComponent(location.origin + location.pathname) }
+function authOAuth(provider) {
+  sessionStorage.setItem('jdgoOAuth', crypto.randomUUID())   // proves the login was started from this page
+  location.href = JDDB.url + '/auth/v1/authorize?provider=' + provider + '&redirect_to=' + encodeURIComponent(location.origin + location.pathname) }
 async function authFromHash() {
   const h = new URLSearchParams(location.hash.slice(1))
   if (!h.get('access_token') && !h.get('error_description')) return false
   history.replaceState(null, '', location.pathname)
+  const started = sessionStorage.getItem('jdgoOAuth'); sessionStorage.removeItem('jdgoOAuth')
+  if (!FEAT.google || !started) throw new Error('Sign in link not accepted. Press Continue with Google again.')
   if (h.get('error_description')) throw new Error('Sign in was cancelled or failed. Try again.')
   const at = h.get('access_token')
   const r = await fetch(JDDB.url + '/auth/v1/user', { headers: { apikey: JDDB.key, Authorization: 'Bearer ' + at } })
