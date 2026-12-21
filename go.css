@@ -111,3 +111,8 @@ footer a { color:var(--orange); font-weight:600 }
 header .logo,header .logo img { display:block; flex:none }
 header .logo { border-radius:50%; box-shadow:0 3px 8px #68230c1c }
 @media(max-width:620px){header .logo img { width:52px; height:52px }}
+.demo-strip { background:#38150e; color:#ffdfba; padding:9px 14px; font-weight:600; font-size:14px; text-align:center }
+.demo-actions { display:flex; align-items:center; flex-wrap:wrap; gap:14px; margin-top:24px }
+.demo-actions a { padding:12px 18px; text-decoration:none; color:white; background:#411912; border-radius:24px }
+#trial .note { font-size:14px; line-height:1.5; margin-bottom:16px }
+.index .map { display:none }

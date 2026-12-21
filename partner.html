@@ -1,10 +1,11 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" type="image/svg+xml" href="images/jd-go.svg"><title>Join JD Go | Restaurants, hotels & riders</title>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" type="image/svg+xml" href="images/jd-go.svg"><meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; frame-src 'none'; img-src 'self' data:"><title>Join JD Go | Restaurants, hotels & riders</title>
 <link rel="stylesheet" href="db/forms.css">
-<link rel="stylesheet" href="go.css?v=2">
+<link rel="stylesheet" href="go.css?v=3">
 <body class="partner">
+<div class="demo-strip">DEMO &nbsp; &middot; &nbsp; Sample data only. No real bookings or payments.</div>
 <header><a href="index.html" class="logo"><img src="images/jd-go.svg" width="62" height="62" alt="JD Go"></a><a href="account.html#business">Business sign in →</a></header>
 <main>
-<div class="hero"><small>FOR BUSINESSES</small><h1>Get more customers.<br><em>Join JD Go.</em></h1><p>Mahendranagar and Dhangadhi first. Choose your business, fill the form, we call you.</p></div>
+<div class="hero"><small>FOR BUSINESSES</small><h1>Get more customers.<br><em>Join JD Go.</em></h1><p>Mahendranagar and Dhangadhi first. Try a sample application. Use fictional details only.</p></div>
 <div class="pick" role="tablist" aria-label="Business type">
 <button role="tab" data-kind="restaurant"><span>🍽️</span>Restaurant<small>Food shop, cafe, momo, bakery</small></button>
 <button role="tab" data-kind="hotel"><span>🛏️</span>Hotel / Homestay<small>Rooms for the night</small></button>
@@ -16,17 +17,9 @@
 <label>Your phone<input name="phone" required type="tel" inputmode="numeric" pattern="9[78][0-9]{8}" maxlength="10" title="10-digit Nepali mobile, e.g. 98XXXXXXXX" placeholder="98XXXXXXXX"></label>
 <label>City<select name="city" required><option>Mahendranagar</option><option>Dhangadhi</option><option>Kathmandu</option><option>Other</option></select></label>
 <label>Anything else? (optional)<textarea name="note" maxlength="300"></textarea></label>
-<fieldset><legend>Make a login (optional)</legend><p class="note">With a login you can check if you are approved. Choose a password and your phone above is your login (we send 1 SMS code). Or add an email to log in with email. No login? Leave empty – we still call you.</p>
-<label>Password (8+ letters)<input name="password" type="password" minlength="8" maxlength="72" autocomplete="new-password"></label>
-<label>Email (optional)<input name="email" type="email" maxlength="100" autocomplete="email"></label></fieldset>
-<label class="check"><input type="checkbox" required id="ok"> JD Go may call me about joining.</label>
-<button class="go">Send</button><p id="msg" role="status"></p>
-</form>
-<form class="panel" id="codebox" hidden novalidate><h2>Enter the SMS code</h2><p class="note" id="codenote"></p>
-<label>6-digit code<input name="code" required inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6"></label>
-<button class="go" id="cbtn">Verify</button><p id="cmsg" role="status"></p></form>
-</main>
-<script src="db/config.js"></script><script src="db/api.js"></script>
+<button class="go">Check sample application</button><p id="msg" role="status"></p>
+</form></main>
+<script src="demo.js"></script>
 <script>
 const f=document.getElementById('join'),msg=document.getElementById('msg'),btn=f.querySelector('.go'),fields=document.getElementById('fields')
 const inp=(label,name,extra='')=>'<label>'+label+'<input name="'+name+'" '+(extra.includes('optional')?'':'required ')+extra.replace('optional','')+'></label>'
@@ -45,37 +38,16 @@ rider:{title:'Rider sign-up',note:'Rides are not open yet. Join the list and we 
 let kind=''
 function choose(k){kind=k;const F=FORMS[k]
 document.querySelectorAll('.pick button').forEach(b=>b.setAttribute('aria-selected',b.dataset.kind===k))
-document.getElementById('ftitle').textContent=F.title;document.getElementById('fnote').textContent=F.note;fields.innerHTML=F.html
+document.getElementById('ftitle').textContent=F.title;document.getElementById('fnote').textContent='Demo only. Enter fictional details. No application will be sent.';fields.innerHTML=F.html
 f.hidden=false;msg.className='';msg.textContent=LIVE?'':'Demo mode: the form is checked but not sent yet.';history.replaceState(null,'','#'+k)}
 document.querySelector('.pick').onclick=e=>{const b=e.target.closest('button');if(b){choose(b.dataset.kind);f.scrollIntoView({behavior:'smooth'})}}
-if(!FEAT.sms)document.querySelector('fieldset .note').textContent='With a login you can check if you are approved. Add an email and a password. No email? Leave both empty – we still call you.';
 const fromHash=()=>choose(FORMS[location.hash.slice(1)]?location.hash.slice(1):'restaurant')
 window.onhashchange=()=>{if(location.hash.slice(1)!==kind)fromHash()}
 fromHash()
-f.onsubmit=async e=>{e.preventDefault();msg.className=''
-const pw=f.password.value,email=f.email.value.trim()
-f.password.required=!!email;if(!FEAT.sms)f.email.required=!!pw
-if(!f.checkValidity()){f.reportValidity();return}
-const fd=new FormData(f),d=Object.fromEntries(fd);d.facilities=fd.getAll('facilities')
-for(const k in d)if(typeof d[k]==='string')d[k]=d[k].trim()
-if(kind==='hotel'&&+d.price_to<+d.price_from){msg.className='bad';msg.textContent='Best room price must be the same or more than cheapest.';return}
-const k=kind==='hotel'?(d.type==='Homestay'?'homestay':'hotel'):kind
-const app={kind:k,business_name:kind==='rider'?d.owner_name+' ('+d.vehicle+')':d.business_name,address:d.address,note:d.note||null,details:FORMS[kind].details(d)}
-if(!LIVE){msg.className='good';msg.textContent='Demo mode: form is correct, but nothing was sent (database not connected yet).';return}
-btn.disabled=true;btn.textContent='Sending…'
-try{
- if(pw){const r=await authSignUp(email?{email}:{phone:d.phone},pw,{name:d.owner_name,phone:d.phone,city:d.city,business:app})
-  if(r==='code')return askCode(d.phone)
-  msg.className='good';msg.textContent=r==='in'?'Thank you! Your login is ready. We will call you on '+d.phone+'.':'Thank you! Open the link we emailed to '+email+', then sign in. We will call you on '+d.phone+'.'}
- else{await dbSend('partners',{...app,owner_name:d.owner_name,phone:d.phone,city:d.city})
-  msg.className='good';msg.textContent='Thank you! We will call you on '+d.phone+' soon.'}
- f.reset();fields.innerHTML=FORMS[kind].html}
-catch(x){msg.className='bad';msg.textContent=x.message}
-finally{btn.disabled=false;btn.textContent='Send'}}
-// SMS code step for phone logins
-const cb=document.getElementById('codebox'),cmsg=document.getElementById('cmsg'),cbtn=document.getElementById('cbtn');let codePhone=''
-function askCode(phone){codePhone=phone;f.hidden=true;document.querySelector('.pick').hidden=true;cb.hidden=false;cb.reset();cmsg.textContent='';document.getElementById('codenote').textContent='We sent an SMS code to '+phone+'. Type it here to finish your login.'}
-cb.onsubmit=async e=>{e.preventDefault();if(!cb.checkValidity()){cb.reportValidity();return}
-cbtn.disabled=true;try{await authVerify(codePhone,cb.code.value.trim());cb.hidden=true;f.hidden=false;document.querySelector('.pick').hidden=false;f.reset();fields.innerHTML=FORMS[kind].html;msg.className='good';msg.textContent='Thank you! Your login is ready. We will call you on '+codePhone+'.'}
-catch(x){cmsg.className='bad';cmsg.textContent=x.message}finally{cbtn.disabled=false}}
+f.onsubmit=e=>{
+ e.preventDefault()
+ if(!f.reportValidity())return
+ msg.textContent='Sample application checked. Nothing was sent.'
+ msg.className='good'
+}
 </script></html>
