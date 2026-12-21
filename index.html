@@ -41,8 +41,18 @@ form .map button,.qty button{width:auto}.qty button{width:34px}
 @media(max-width:850px){.card .info{padding:0 10px 12px}}
 @media(max-width:800px){#trip{grid-template-columns:1fr;gap:12px;margin-top:12px}.panel{padding:16px}.banner{padding:22px 18px 135px;background:linear-gradient(#28140cbb,transparent 75%),url(images/rides.png) 88% bottom/cover}.banner h1{font-size:34px}.vehicle svg{width:35px}#trip .vehicle{gap:8px;font-size:14px;padding:10px}}
 </style>
-<header><strong>JD<i>Go</i></strong><select id="area" aria-label="Service area"><option>Mahendranagar</option><option>Dodhara Chandani</option><option>Jhalari</option><option>Belauri</option><option>Dhangadhi</option></select><nav></nav><span class="hbtns"><button class="outline" onclick="historyList()" id="orders"></button><button class="outline" id="acct" onclick="location.href='account.html'"></button></span></header>
-<main><div id="rides" hidden></div><section><article></article><aside></aside></section><div class="tools"><h2 id="heading"></h2><input type="search" id="search" placeholder="Search dishes…" aria-label="Search dishes"></div><div id="filters"></div><div class="grid"></div><footer>JD Go &nbsp; · &nbsp; <span id="mode"></span> &nbsp; · &nbsp; <a href="partner.html">List your restaurant, hotel or bike →</a></footer></main>
+<link rel="stylesheet" href="go.css?v=1">
+<body class="index">
+<header><strong>JD<i>Go</i></strong><div class="place"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><select id="area" aria-label="Service area"><option>Mahendranagar</option><option>Dodhara Chandani</option><option>Jhalari</option><option>Belauri</option><option>Dhangadhi</option></select></div><nav aria-label="Services"></nav><span class="hbtns"><button class="outline" onclick="historyList()" id="orders"></button><button class="outline" id="acct" onclick="location.href='account.html'"></button></span></header>
+<main><div id="rides" hidden></div><section><article></article><aside></aside></section><div class="tools"><h2 id="heading"></h2><input type="search" id="search" placeholder="Search dishes…" aria-label="Search dishes"></div><div id="filters"></div><div class="grid" aria-live="polite"></div>
+<div class="discover">
+  <h2>Explore JD Go</h2>
+  <div class="paths">
+    <button onclick="switchService(0)"><span>Food</span>Local kitchens</button>
+    <button onclick="switchService(1)"><span>Rides</span>Bike, car &amp; auto</button>
+    <button onclick="switchService(2)"><span>Rooms</span>Hotels &amp; homestays</button>
+  </div>
+</div><footer>JD Go &nbsp; · &nbsp; <span id="mode"></span> &nbsp; · &nbsp; <a href="partner.html">List your restaurant, hotel or bike →</a></footer></main>
 <button id="cartbar" hidden onclick="checkout()"></button>
 <script src="db/config.js"></script><script src="db/api.js"></script>
 <dialog><div class="row"><h2 id="title"></h2><button aria-label="Close" onclick="modal.close()">✕</button></div><div id="body"></div></dialog>
@@ -83,26 +93,56 @@ function tile(m,i,hero=false){
 if(imgs[m]&&!hero)return imgs[m][i]?'<img alt="" src="'+esc(imgs[m][i])+'">':'<div class="noimg"></div>'
 if(!m&&i<9)return '<div class="tile '+(hero?'hero':'')+'" style="background-position:'+i%3*50+'% '+[7,50,93][Math.floor(i/3)]+'%"></div>'
 return '<img alt="" src="images/'+(m?4*m+i:[0,1,3][i-9])+'.jpg">'}
+function switchService(m){
+  render(m)
+  window.scrollTo(0,0)
+  $('nav .active').focus({preventScroll:true})
+}
 function render(m){
+document.querySelectorAll('.paths button').forEach((b,i)=>b.hidden=i===m)
 mode=m;let [name,label,hero,desc,cta,head,time,names,prices]=data[m]
-$('nav').innerHTML=data.map(([n],i)=>'<button onclick="render('+i+')" class="'+(i===m?'active':'')+'">'+icon(i)+n+'</button>').join('')
+$('nav').innerHTML=data.map(([n],i)=>'<button onclick="render('+i+')" aria-pressed="'+(i===m)+'" class="'+(i===m?'active':'')+'">'+icon(i)+n+'</button>').join('')
 $('main').classList.toggle('riding',m===1)
 $('#rides').hidden=m!==1
 $('#cartbar').hidden=m!==0
 if(m===1){ridePage();return}
 $('#orders').innerHTML=icon(3)+' My activity'
-$('article').innerHTML='<small>'+label+'</small><h1>'+hero+'</h1><p>'+desc+'</p><button class="lime" onclick="$(\'.tools\').scrollIntoView({behavior:\'smooth\'})">'+cta+icon(4)+'</button>'
-$('aside').innerHTML=tile(m,0,true)+'<div class="tag">'+(m?icon(5):'')+time+'</div>'
+const empty=LIVE&&!names.length
+const area=esc(city())
+const closed=empty&&loadState==='ok'
+const partner=m?'partner.html#hotel':'partner.html#restaurant'
+if(LIVE){
+ label=esc($('#area').value)+' &nbsp; / &nbsp; '+district()
+ time=m?'Hotels &amp; homestays':'Local food'
+ desc=closed?(m?'We are inviting hotels and homestays in ':'We are inviting restaurants and cafes in ')+area+'. Listings will appear here once approved.':
+      empty?(loadState==='fail'?'We could not load listings in '+area+'.':'Checking availability in '+area+'...'):
+      m?'Find a stay in '+area+'. Pay at the hotel.':'Explore local dishes in '+area+'. Pay on delivery.'
+}
+$('article').innerHTML='<small>'+label+'</small><h1>'+hero+'</h1><p>'+desc+'</p>'
+if(closed){
+ $('article').insertAdjacentHTML('beforeend','<a class="lime" href="'+partner+'">'+(m?'List your property':'List your restaurant')+icon(4)+'</a>')
+}else if(!empty||loadState==='fail'){
+ const action=document.createElement('button')
+ action.className='lime'
+ action.innerHTML=(empty?'Try again':cta)+icon(4)
+ action.onclick=empty?loadListings:()=>$('.tools').scrollIntoView()
+ $('article').append(action)
+}
+$('aside').innerHTML=tile(m,0,true)+'<div class="tag">'+(closed?'Coming soon':time)+'</div>'
+for(const selector of ['.tools','#filters','.grid'])$(selector).hidden=empty
+if(empty){$('.grid').replaceChildren();window.redraw=()=>{};cartBar();return}
 $('#heading').textContent=head
 let search=$('#search'),filters=$('#filters'),category='All'
-search.value='';search.placeholder=m?'Search rooms…':'Search dishes…';search.setAttribute('aria-label',search.placeholder)
+search.value='';search.placeholder=m?'Search rooms or hotels':'Search dishes or restaurants';search.setAttribute('aria-label',search.placeholder)
 let types=m?roomInfo.map(r=>r[0]):foodTypes
 let cats=m?['All','Hotel','Homestay','Under Rs. 2000']:['All','Nepali','Snacks','Rice','Noodles','Chicken','More']
 function draw(){
 filters.innerHTML=cats.map(c=>'<button class="'+(category===c?'active':'')+'">'+c+'</button>').join('')
 let q=search.value.trim().toLowerCase()
-let ok=i=>(category==='All'||types[i]===category||(category==='Under Rs. 2000'&&prices[i]<2000)||(!m&&names[i].includes(category)))&&names[i].toLowerCase().includes(q)
-$('.grid').innerHTML=names.map((n,i)=>!ok(i)?'':'<button class="card" onclick="'+(m?'book':'add')+'('+i+')">'+tile(m,i)+(m?'<b>Book</b>':'<b class="'+(cart[i]?'in':'')+'">'+(cart[i]?cart[i]+' in cart':'＋ Add')+'</b>')+'<div class="row">'+esc(n)+icon(4)+'</div><span>Rs. '+prices[i]+(m?' per night · '+esc(roomInfo[i][0])+' · up to '+roomInfo[i][1]+' guests':' · '+(biz[0][i]?esc(biz[0][i]):'20–30 min'))+'</span>'+(m?'<span class="info">'+esc((biz[2][i]?biz[2][i]+' · ':'')+roomInfo[i][2])+'</span>':'')+'</button>').join('')||(!names.length&&loadState==='loading'?'<p style="color:inherit">Loading…</p>':!names.length&&loadState==='fail'?'<button class="outline" onclick="loadListings()">Couldn’t load. Tap to retry.</button>':!names.length?'<p style="color:inherit">Coming soon in '+esc(city())+'. <a href="partner.html">Own a '+(m?'hotel':'restaurant')+'? Join JD Go →</a></p>':m?'No rooms found. Try another filter.':'No dishes found. Try another search.')
+let ok=i=>(category==='All'||types[i]===category||(category==='Under Rs. 2000'&&prices[i]<2000)||(!m&&names[i].includes(category)))&&(names[i]+' '+(biz[m][i]||'')).toLowerCase().includes(q)
+$('.grid').innerHTML=names.map((n,i)=>!ok(i)?'':'<button class="card" onclick="'+(m?'book':'add')+'('+i+')">'+tile(m,i)+(m?'<b>Book</b>':'<b class="'+(cart[i]?'in':'')+'">'+(cart[i]?cart[i]+' in cart':'＋ Add')+'</b>')+'<div class="row">'+esc(n)+icon(4)+'</div><span>Rs. '+prices[i]+(m?' per night · '+esc(roomInfo[i][0])+' · up to '+roomInfo[i][1]+' guests':' · '+(biz[0][i]?esc(biz[0][i]):'20–30 min'))+'</span>'+(m?'<span class="info">'+esc((biz[2][i]?biz[2][i]+' · ':'')+roomInfo[i][2])+'</span>':'')+'</button>').join('')||'<div class="no-results"><h3>No matches</h3><button class="outline">Clear search and filters</button></div>'
+const reset=$('.no-results button')
+if(reset)reset.onclick=()=>{category='All';search.value='';draw();search.focus()}
 cartBar()
 }
 window.redraw=draw
@@ -169,7 +209,7 @@ save();cart={};saveCart();redraw();historyList(LIVE?'Order sent. We will call yo
 }
 function historyList(t='My activity'){show(t,'<p>'+ (records.length?(LIVE?'Your recent requests on this phone.':'Saved on this device only. No requests were sent.'):'Nothing yet.')+'</p>');records.forEach(([name,details],i)=>{let div=document.createElement('div');div.innerHTML='<hr><b></b><p></p><button class="outline">Remove</button>';div.querySelector('b').textContent=name;div.querySelector('p').textContent=details;div.querySelector('button').onclick=()=>{records.splice(i,1);save();historyList()};box.append(div)})}
 function ridePage(){
-if(LIVE){$('#rides').innerHTML='<div class="banner"><small>JD GO RIDES</small><h1>Rides<br><em>coming soon.</em></h1></div><div class="panel" style="margin-top:20px"><h2>Bike, car and auto rides</h2><p>We are signing up riders in '+esc(city())+' first.</p><a href="partner.html" style="color:#a43112;font-weight:bold">Have a bike, car or auto? Join as a rider →</a></div>';return}
+if(LIVE){$('#rides').innerHTML='<div class="banner"><small>JD GO RIDES</small><h1>Rides<br><em>coming soon.</em></h1></div><div class="panel" style="margin-top:20px"><h2>Bike, car and auto rides</h2><p>We are signing up riders in '+esc(city())+' first.</p><a href="partner.html#rider" style="color:#a43112;font-weight:bold">Have a bike, car or auto? Join as a rider →</a></div>';return}
 const vehicles=[
 ['Bike','1 rider',80,'<circle cx="10" cy="25" r="7"/><circle cx="46" cy="25" r="7"/><path d="M10 25l12-11h11l-9 11H10m36 0L36 5h-6M5 12h14l4 4m1 9h7l9-12h4M23 14q6-9 14-3"/>'],
 ['Auto rickshaw','3 passengers',150,'<circle cx="11" cy="26" r="5"/><circle cx="45" cy="26" r="5"/><path d="M6 23V7h29l9 13H32v6H16M8 18h24V7M19 8v10M4 7h34"/>'],
@@ -211,6 +251,7 @@ $('#mode').textContent=LIVE?'Pay cash on delivery or at the hotel.':'Demo only. 
 {const pr=LIVE&&getSession()&&cachedProfile();$('#acct').innerHTML=icon(6)+(pr?esc(pr.name.split(' ')[0]):'Sign in')}
 render(0);loadListings()
 if(location.hash==='#rides')render(1)
+if(location.hash==='#rooms')render(2)
 </script></html>
 
 
