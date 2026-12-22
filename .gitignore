@@ -1,0 +1,7 @@
+AGENTS.md
+*.sqlite*
+*.db
+*.db-*
+__pycache__/
+.env
+.env.*
