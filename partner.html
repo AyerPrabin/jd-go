@@ -1,53 +1,6 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" type="image/svg+xml" href="images/jd-go.svg"><meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; frame-src 'none'; img-src 'self' data:"><title>Join JD Go | Restaurants, hotels & riders</title>
-<link rel="stylesheet" href="db/forms.css">
-<link rel="stylesheet" href="go.css?v=3">
-<body class="partner">
-<div class="demo-strip">DEMO &nbsp; &middot; &nbsp; Sample data only. No real bookings or payments.</div>
-<header><a href="index.html" class="logo"><img src="images/jd-go.svg" width="62" height="62" alt="JD Go"></a><a href="account.html#business">Business sign in →</a></header>
-<main>
-<div class="hero"><small>FOR BUSINESSES</small><h1>Get more customers.<br><em>Join JD Go.</em></h1><p>Mahendranagar and Dhangadhi first. Try a sample application. Use fictional details only.</p></div>
-<div class="pick" role="tablist" aria-label="Business type">
-<button role="tab" data-kind="restaurant"><span>🍽️</span>Restaurant<small>Food shop, cafe, momo, bakery</small></button>
-<button role="tab" data-kind="hotel"><span>🛏️</span>Hotel / Homestay<small>Rooms for the night</small></button>
-<button role="tab" data-kind="rider"><span>🏍️</span>Rider<small>Bike, car, auto, jeep</small></button>
-</div>
-<form class="panel" id="join" hidden novalidate>
-<h2 id="ftitle"></h2><p class="note" id="fnote"></p>
-<div id="fields"></div>
-<label>Your phone<input name="phone" required type="tel" inputmode="numeric" pattern="9[78][0-9]{8}" maxlength="10" title="10-digit Nepali mobile, e.g. 98XXXXXXXX" placeholder="98XXXXXXXX"></label>
-<label>City<select name="city" required><option>Mahendranagar</option><option>Dhangadhi</option><option>Kathmandu</option><option>Other</option></select></label>
-<label>Anything else? (optional)<textarea name="note" maxlength="300"></textarea></label>
-<button class="go">Check sample application</button><p id="msg" role="status"></p>
-</form></main>
-<script src="demo.js"></script>
-<script>
-const f=document.getElementById('join'),msg=document.getElementById('msg'),btn=f.querySelector('.go'),fields=document.getElementById('fields')
-const inp=(label,name,extra='')=>'<label>'+label+'<input name="'+name+'" '+(extra.includes('optional')?'':'required ')+extra.replace('optional','')+'></label>'
-const sel=(label,name,opts)=>'<label>'+label+'<select name="'+name+'" required>'+opts.map(o=>'<option>'+o+'</option>').join('')+'</select></label>'
-const boxes=(label,name,opts)=>'<fieldset class="boxes"><legend>'+label+'</legend>'+opts.map(o=>'<label class="check"><input type="checkbox" name="'+name+'" value="'+o+'"> '+o+'</label>').join('')+'</fieldset>'
-const FORMS={
-restaurant:{title:'Restaurant sign-up',note:'Customers order on JD Go, we call you, you send the food. Cash on delivery.',
- html:inp('Restaurant name','business_name','minlength="2" maxlength="80" placeholder="e.g. Shree Momo Center"')+inp('Owner name','owner_name','minlength="2" maxlength="60" autocomplete="name"')+inp('Address / landmark','address','minlength="2" maxlength="120"')+sel('Main food','food',['Nepali / Thakali','Momo','Fast food','Cafe / Bakery','Chinese / Indian','Other'])+inp('Opening hours','hours','maxlength="40" placeholder="e.g. 8am – 10pm"')+sel('Do you deliver yourself?','delivers',['Yes','Sometimes','No'])+inp('Areas you deliver to (optional)','areas','optional maxlength="120"'),
- details:d=>({food:d.food,hours:d.hours,delivers:d.delivers,areas:d.areas||null})},
-hotel:{title:'Hotel / homestay sign-up',note:'Your rooms are listed free. When a guest books, we call you. Guests pay at your place.',
- html:sel('Type','type',['Hotel','Homestay','Lodge / guest house'])+inp('Hotel or homestay name','business_name','minlength="2" maxlength="80"')+inp('Owner name','owner_name','minlength="2" maxlength="60" autocomplete="name"')+inp('Address / landmark','address','minlength="2" maxlength="120"')+inp('Number of rooms','rooms','type="number" min="1" max="200"')+'<div class="two">'+inp('Cheapest room (Rs.)','price_from','type="number" min="100" max="100000"')+inp('Best room (Rs.)','price_to','type="number" min="100" max="100000"')+'</div>'+boxes('Facilities','facilities',['Wi-Fi','AC','Hot water','Parking','Breakfast','Home food']),
- details:d=>({rooms:+d.rooms,price_from:+d.price_from,price_to:+d.price_to,facilities:d.facilities})},
-rider:{title:'Rider sign-up',note:'Rides are not open yet. Join the list and we call you when they start. Do not send licence or citizenship numbers here.',
- html:inp('Your name','owner_name','minlength="2" maxlength="60" autocomplete="name"')+sel('Vehicle','vehicle',['Bike','Scooter','Car','Auto rickshaw','Jeep'])+inp('Area you ride in','address','minlength="2" maxlength="120" placeholder="e.g. Mahendranagar bazaar"')+'<label class="check"><input type="checkbox" name="licence" value="yes" required> I have a valid driving licence for this vehicle</label>',
- details:d=>({vehicle:d.vehicle,licence:'yes'})}}
-let kind=''
-function choose(k){kind=k;const F=FORMS[k]
-document.querySelectorAll('.pick button').forEach(b=>b.setAttribute('aria-selected',b.dataset.kind===k))
-document.getElementById('ftitle').textContent=F.title;document.getElementById('fnote').textContent='Demo only. Enter fictional details. No application will be sent.';fields.innerHTML=F.html
-f.hidden=false;msg.className='';msg.textContent=LIVE?'':'Demo mode: the form is checked but not sent yet.';history.replaceState(null,'','#'+k)}
-document.querySelector('.pick').onclick=e=>{const b=e.target.closest('button');if(b){choose(b.dataset.kind);f.scrollIntoView({behavior:'smooth'})}}
-const fromHash=()=>choose(FORMS[location.hash.slice(1)]?location.hash.slice(1):'restaurant')
-window.onhashchange=()=>{if(location.hash.slice(1)!==kind)fromHash()}
-fromHash()
-f.onsubmit=e=>{
- e.preventDefault()
- if(!f.reportValidity())return
- msg.textContent='Sample application checked. Nothing was sent.'
- msg.className='good'
-}
-</script></html>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="refresh" content="0;url=rider.html">
+<link rel="icon" href="images/jd-go.svg">
+<title>JD Go</title></head><body><a href="rider.html">Continue to JD Go</a></body></html>

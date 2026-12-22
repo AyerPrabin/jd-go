@@ -1,0 +1,24 @@
+﻿.summary,.filters {display:flex;gap:14px;margin-bottom:22px}
+.summary div {background:white;flex:1;border:1px solid var(--line);padding:18px;border-radius:18px}
+.summary span,time,#source {font-size:14px;color:var(--muted)}
+.summary strong {font-size:26px;display:block;overflow-wrap:anywhere}
+.summary div:last-child {background:var(--tint)}
+.filters {justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:18px}
+.tabs {flex:1;max-width:390px}
+#search {max-width:310px}
+#source {margin-top:16px}
+@media(max-width:760px){
+ .filters,.summary {flex-direction:column;gap:8px}
+ .summary div {display:flex;justify-content:space-between;align-items:center;padding:12px}
+ .summary strong {font-size:18px}
+ .tabs,#search {max-width:none}
+}
+.tripTools {display:flex;gap:12px;flex-wrap:wrap}
+.tripTools button {padding:9px 14px;background:var(--tint);color:var(--rust);border-radius:10px}
+@media print {
+ header,footer,.summary,.filters,.intro a,#source,.tripTools,article:not(.printing) {display:none!important}
+ .card {border:none;box-shadow:none;padding:0}
+ .intro:before {content:"JD Go demo trip summary";font-size:20pt}
+ .intro {display:block}
+ article:after {content:"Sample fare only. No payment taken."}
+}

@@ -1,0 +1,5 @@
+﻿.riderLayout {display:grid;grid-template-columns:2fr 3fr;gap:22px;align-items:start}
+#profile {display:grid;gap:16px}
+#availability[aria-pressed=true] {background:#155946;color:white}
+#list {margin-top:15px;border-top:1px solid var(--line)}
+@media(max-width:750px){.riderLayout {grid-template-columns:1fr}}

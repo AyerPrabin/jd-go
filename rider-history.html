@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; form-action 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'">
+<title>Rider history | JD Go</title>
+<link rel="icon" href="images/jd-go.svg">
+<link rel="stylesheet" href="go.css">
+<link rel="stylesheet" href="history.css">
+<script defer src="demo.js"></script>
+<script defer src="history.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="brand" href="index.html"><img src="images/jd-go.svg" width="44" height="44" alt="">JD Go</a>
+<nav aria-label="Main"><a href="index.html">Home</a><a href="user.html">My trips</a><a href="rider.html" aria-current="page">Rider</a></nav>
+<a class="account" id="account" href="login.html">Log in</a>
+</div></header>
+<main class="wrap" data-role="rider">
+ <div class="intro">
+  <div><small id="owner"></small><h1>Rider history</h1></div>
+  <a class="secondary" href="rider.html">Back to dashboard</a>
+ </div>
+ <div class="summary">
+  <div><span>Completed rides</span><strong id="rides">0</strong></div>
+  <div><span>Delivered parcels</span><strong id="parcels">0</strong></div>
+  <div><span>Completed fares</span><strong id="total">Rs. 0</strong></div>
+ </div>
+ <section class="card">
+  <div class="filters">
+   <div class="tabs" role="group" aria-label="Service">
+    <button aria-pressed="true" data-kind="">All</button>
+    <button aria-pressed="false" data-kind="Ride">Rides</button>
+    <button aria-pressed="false" data-kind="Parcel">Parcels</button>
+   </div>
+   <input type="search" id="search" placeholder="Search routes" aria-label="Search routes">
+  </div>
+  <div id="list" aria-live="polite"></div>
+  <p id="source"></p>
+ </section>
+</main>
+<footer class="wrap">JD Go demo · Sample fares in Nepali rupees. No real dispatch or payments. Data stays in this tab.</footer>
+</body>
+</html>
