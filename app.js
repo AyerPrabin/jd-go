@@ -38,18 +38,21 @@ function transportCards(){
 return demo.trips.filter(t=>t.user===(demo.user||'Guest')).map(t=>{
 const card=make('article','')
 card.innerHTML='<div class=photo>'+art(t.kind==='Parcel'?5:4)+'</div>'
-card.append(make('b',t.kind+' · '+t.status),make('p',t.from+' to '+t.to),make('span',t.option+' · '+money(t.price)))
+const link=make('a',['Completed','Cancelled'].includes(t.status)?'Trip history':'Manage trip')
+link.href=link.textContent==='Trip history'?'user-history.html':'user.html'
+link.className='manage'
+card.append(make('b',t.kind+' · '+t.status),make('p',t.from+' to '+t.to),make('span',t.option+' · '+money(t.price)),link)
 return card.outerHTML
 }).join('')
 }
 function list(){let q=input.value.trim().toLowerCase()
 $('#results').textContent=tab?['','Saved','Activity'][tab]:q?'Search results':cats[cat]||'Popular near you'
-$('#cards').innerHTML=tab===2?transportCards()+activity.map(a=>'<article><div class=photo>'+art(a.i)+'</div><b>'+data[a.i][0]+'</b><p>'+a.town+' · '+a.date+'</p>'+ (a.summary?'<p>'+a.summary.replace(/<br>/g,'\n').replace(/</g,'&lt;').replace(/\n/g,'<br>')+'</p>':'')+money(a.total)+' · Demo confirmed</article>').join('')||'<p>No demo bookings yet.</p>':[0,2,4,5,1,3].map(i=>{
+$('#cards').innerHTML=tab===2?transportCards()+activity.map(bookingCard).join('')||'<p>No demo bookings yet.</p>':[0,2,4,5,1,3].map(i=>{
 let [name,desc,price,unit,c,r]=data[i],liked=saved.includes(i)
 if(tab&&!liked||cat>=0&&cat!==c||!(name+' '+desc+' '+cats[c]+' '+['hotel airbnb','airbnb apartment','dumplings','rice','ride car','courier package'][i]).toLowerCase().includes(q))return ''
 return '<article><button onclick="detail('+i+')"><div class=photo>'+art(i)+'</div><span class=rating><span>★</span> '+r+'</span><b>'+name+'</b><p>'+desc+'</p><b>'+(c>=2?'From ':'')+money(price)+'</b> / '+unit+'</button><button aria-label="Save '+name+'" aria-pressed="'+liked+'" class="heart '+(liked?'liked':'')+'" onclick="save('+i+')">'+icon(6)+'</button></article>'}).join('')||'<p>'+(tab&&!saved.length?'Tap a heart to save a favourite.':'No matches. Try another search.')+'</p>'}
 function save(i){saved=saved.includes(i)?saved.filter(n=>n!==i):[...saved,i];localStorage.saved=JSON.stringify(saved);list()}
-function show(html){modal.innerHTML=html+'<button class=close aria-label="Close" onclick="modal.close()">✕</button>';modal.showModal()}
+function show(html){modal.innerHTML=html+'<button class=close aria-label="Close" onclick="modal.close()">✕</button>';modal.showModal();modal.scrollTop=0}
 function locationPicker(){show('<h2>Choose a city</h2><p>Explore sample listings in western Nepal.</p>'+['Mahendranagar','Dhangadhi','Jhalari'].map(x=>'<button style="padding:14px" onclick="town=sessionStorage.area=this.textContent;modal.close();home()">'+x+'</button>').join(''))}
 function detail(i){if(i>=4){home(0,i-2);if(i===4){byId('trip').elements.choice.value=2;updatePrice()}window.scrollTo(0,0);return}let [name,desc,price,unit,c]=data[i],today=new Date().toLocaleDateString('sv-SE')
 const field=(label,html)=>'<label>'+label+html+'</label>',select=(arr,id)=>'<select name='+id+'>'+arr.map(x=>'<option>'+x+'</option>').join('')+'</select>'
@@ -58,9 +61,33 @@ show('<div class=photo>'+art(i)+'</div><h2>'+name+'</h2><p>'+town+' · '+desc+'<
 let f=$('dialog form'),total
 f.oninput=()=>{total=price*Number(f.elements.qty?.value||1);$('#total').textContent='Demo total · '+money(total);if(c>=2)f.elements.end.setCustomValidity(f.elements.start.value===f.elements.end.value?'Choose a different destination.':'')};f.oninput()
 f.onsubmit=e=>{e.preventDefault();let summary=[...f.querySelectorAll('label')].map(l=>l.firstChild.textContent+' · '+l.lastChild.value).join('<br>')
-f.hidden=true;let review=document.createElement('section');f.after(review);review.innerHTML='<p>'+summary+'</p><b>Total · '+money(total)+'</b><p>Simulation only. No payment or real request.</p><button class=cta>Confirm demo</button><button style="margin:15px auto" id=edit>Edit details</button>'
+if(!c){let end=new Date(f.querySelector('input').value+'T12:00:00');end.setDate(end.getDate()+Number(f.elements.qty.value));summary+='<br>Check-out · '+end.toLocaleDateString('en-GB')}f.hidden=true;let review=document.createElement('section');f.after(review);review.innerHTML='<p>'+summary+'</p><b>Total · '+money(total)+'</b><p>Simulation only. No payment or real request.</p><button class=cta>Confirm demo</button><button style="margin:15px auto" id=edit>Edit details</button>'
 $('#edit').onclick=()=>{review.remove();f.hidden=false}
-review.querySelector("button").onclick=()=>{activity.unshift({i,total,town,summary,date:new Date().toLocaleDateString('en-GB')});sessionStorage.activity=JSON.stringify(activity);show('<h2>Demo confirmed</h2><p>'+name+' · '+money(total)+'<br>Saved in Activity for this tab. No charge was made.</p><button class=cta onclick="modal.close();home(2)">View activity</button>')}}}
-home(0,repeat?(repeat.kind==='Parcel'?3:2):location.hash==='#parcel'?3:location.hash==='#ride'?2:-1)
+review.querySelector("button").onclick=()=>{jdNotice(name+' · '+(c?'Order placed':'Stay confirmed'),town+' · '+money(total))
+activity.unshift({i,total,town,summary,stage:0,date:new Date().toLocaleDateString('en-GB')});sessionStorage.activity=JSON.stringify(activity);show('<h2>Demo confirmed</h2><p>'+name+' · '+money(total)+'<br>Saved in Activity for this tab. No charge was made.</p><button class=cta onclick="modal.close();home(2)">View activity</button>')}}}
+home(location.hash==='#activity'?2:0,repeat?(repeat.kind==='Parcel'?3:2):location.hash==='#parcel'?3:location.hash==='#ride'?2:-1)
 if(repeat){let n=options.findIndex(x=>x[0]===repeat.option);if(n>=0)byId('trip').elements.choice.value=n;route()}
 if(demo.role)byId('account').textContent=(demo[demo.role]||'G')[0].toUpperCase()
+
+function stages(a){return a.i<2?['Confirmed','Checked in','Checked out']:['Order placed','Preparing','Out for delivery','Delivered']}
+function statusOf(a){return a.cancelled?'Cancelled':stages(a)[a.stage||0]}
+function escaped(value){const box=make('span',String(value));return box.innerHTML}
+function bookingCard(a,n){
+ return '<article><button onclick="track('+n+')"><div class=photo>'+art(a.i)+'</div><b>'+data[a.i][0]+'</b><p>'+escaped(a.town)+' · '+money(a.total)+'</p><strong class=state>'+statusOf(a)+'</strong><span class=manage>View details</span></button></article>'
+}
+function track(n){
+ const a=activity[n],steps=stages(a),current=a.stage||0,next=steps[current+1]
+ show('<div class=photo>'+art(a.i)+'</div><h2>'+data[a.i][0]+'</h2><p>'+escaped(a.town)+' · '+escaped(a.date)+'</p>'+
+ (a.cancelled?'<b>Cancelled</b>':'<ol>'+steps.map((s,i)=>'<li class="'+(i<=current?'done':'')+'">'+s+'</li>').join('')+'</ol>')+
+ '<p>'+escaped(a.summary||'').split('&lt;br&gt;').join('<br>')+'</p><b>Total · '+money(a.total)+'</b><p>Demo only · No payment taken</p>'+
+ (!a.cancelled&&next?'<button class=cta id=advance>Simulate · '+next+'</button>'+(!current?'<button class=quiet id=cancel>Cancel '+(a.i<2?'stay':'order')+'</button>':''):'<button class=cta id=again>'+(a.i<2?'Book again':'Order again')+'</button>'))
+ const update=()=>{sessionStorage.activity=JSON.stringify(activity);jdNotice(data[a.i][0]+' · '+statusOf(a),a.town+' · '+money(a.total));list();track(n)}
+ if(byId('advance'))byId('advance').onclick=()=>{a.stage=current+1;update()}
+ if(byId('cancel'))byId('cancel').onclick=()=>{
+ show('<h2>Cancel '+data[a.i][0]+'?</h2><p>This will end your demo booking.</p><button class=cta id=keep>Keep booking</button><button class=quiet id=endBooking>Yes, cancel</button>')
+ byId('keep').onclick=()=>track(n)
+ byId('endBooking').onclick=()=>{a.cancelled=true;update()}
+ }
+ if(byId('again'))byId('again').onclick=()=>{modal.close();detail(a.i)}
+}
+

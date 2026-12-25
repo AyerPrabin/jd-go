@@ -97,6 +97,7 @@ function showTrips(items, empty, action) {
         trip.stamp = new Date().toISOString().slice(0,19);
         if (next.status === 'Accepted') trip.rider = demo.rider;
         trip.status = next.status;
+        jdNotice(trip.kind+' · '+trip.status,trip.option+' · '+trip.from+' → '+trip.to);
         saveDemo();
         render();
       };
@@ -129,3 +130,46 @@ function showTrips(items, empty, action) {
 window.addEventListener('pageshow', event => {
   if (event.persisted) location.reload();
 });
+
+const inbox=JSON.parse(sessionStorage.jdInbox||'[]')
+const bell=make('button',''),drawer=make('dialog','')
+bell.id='jdBell'
+bell.type='button'
+bell.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M5 10a7 7 0 0 1 14 0c0 4 2 5 2 7H3c0-2 2-3 2-7ZM9 20q3 4 6 0"/></svg>'
+drawer.id='jdInbox'
+drawer.setAttribute('aria-label','Notifications')
+document.body.append(drawer)
+byId('account')?.before(bell)
+function jdBadge(){
+ const count=inbox.filter(n=>!n.read).length
+ bell.setAttribute('aria-label','Notifications, '+count+' unread')
+ bell.dataset.count=count>9?'9+':count||''
+ sessionStorage.jdInbox=JSON.stringify(inbox)
+}
+function jdNotice(title,body){
+ inbox.unshift({title,body,when:Date.now(),read:false})
+ inbox.splice(40)
+ jdBadge()
+ if(drawer.open)openInbox()
+}
+function openInbox(){
+ const close=make('button','×'),mark=make('button','Mark all as read')
+ close.setAttribute('aria-label','Close notifications')
+ close.onclick=()=>drawer.close()
+ mark.onclick=()=>{inbox.forEach(n=>n.read=true);jdBadge();openInbox()}
+ drawer.replaceChildren(close,make('h2','Notifications'))
+ if(!inbox.length)drawer.append(make('p','Booking confirmations and trip updates will appear here.'))
+ if(inbox.some(n=>!n.read))drawer.append(mark)
+ for(const n of inbox){
+   const link=make('a','')
+   link.href='index.html#activity'
+   link.onclick=()=>{n.read=true;jdBadge();drawer.close();if(typeof home==='function')home(2)}
+   link.className=n.read?'':'fresh'
+   link.append(make('strong',n.title),make('span',n.body),make('time',new Date(n.when).toLocaleString('en-GB',{dateStyle:'medium',timeStyle:'short'})))
+   drawer.append(link)
+ }
+ if(!drawer.open)drawer.showModal()
+}
+bell.onclick=openInbox
+jdBadge()
+

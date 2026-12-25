@@ -67,7 +67,7 @@ function updatePrice() {
   byId('breakdown').textContent = 'Demo fare \u00b7 Rs. ' + base + ' base + Rs. ' + rate + '/km' +
     (units ? ' = Rs. ' + price : '');
   byId('submit').disabled = !units;
-  byId('submit').textContent = (parcelMode ? 'Save demo parcel' : 'Save demo ride') + (units ? ' \u00b7 Rs. ' + price : '');
+  byId('submit').textContent = (parcelMode ? 'Review parcel' : 'Review ride') + (units ? ' \u00b7 Rs. ' + price : '');
 }
 let lastRoute;
 function route() {
@@ -128,6 +128,7 @@ byId('trip').onsubmit = async event => {
     from:pickup.value.trim(), to:destination.value.trim(),
     contents:parcelMode ? byId('contents').value.trim() : ''
   };
+  if (!localDB && !(await reviewTrip(trip))) return;
   if (localDB) {
     byId('submit').disabled = true;
     try {
@@ -140,6 +141,7 @@ byId('trip').onsubmit = async event => {
   } else demo.trips.unshift(trip);
   demo.role = 'user';
   demo.user ||= 'Guest';
+  jdNotice(trip.kind+' requested',trip.option+' · '+trip.from+' → '+trip.to);
   saveDemo();
   location.href = 'user.html';
 };
@@ -155,3 +157,21 @@ if (repeat) {
   history.replaceState(null,'',location.pathname);
   byId('trip').scrollIntoView({block:'start'});
 }
+
+function reviewTrip(trip){
+ return new Promise(resolve=>{
+ const dialog=byId('reviewTrip')
+ const ok=make('button','Confirm demo '+trip.kind.toLowerCase()),edit=make('button','Edit details')
+ ok.className='cta'
+ edit.className='quiet'
+ dialog.replaceChildren(make('h2','Review '+trip.kind.toLowerCase()),make('p',trip.option+' · '+trip.units/10+' km'),make('strong','Pickup'),make('p',trip.from),make('strong','Destination'),make('p',trip.to))
+ if(trip.contents)dialog.append(make('p','Parcel · '+trip.contents))
+ dialog.append(make('h3','Total · Rs '+trip.price),make('p','Simulated request. No driver will be dispatched or payment taken.'),ok,edit)
+ dialog.returnValue=''
+ dialog.onclose=()=>resolve(dialog.returnValue==='ok')
+ ok.onclick=()=>dialog.close('ok')
+ edit.onclick=()=>dialog.close()
+ dialog.showModal()
+ })
+}
+

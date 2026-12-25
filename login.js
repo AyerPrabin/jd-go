@@ -30,7 +30,8 @@ byId('login').onsubmit = event => {
 byId('reset').hidden = !demo.role;
 byId('reset').onclick = () => {
   if (!confirm(localDB ? 'Sign out? Laptop trip history will be kept.' : 'Clear this tab and its demo history?')) return;
-  for (const key of [storageKey,'jdgo.route','jdgoDemoRole','jdgoDemoActivity','jdgoDemoCart']) sessionStorage.removeItem(key);
+  for (const key of [storageKey,'jdInbox','activity','area','jdgo.route','jdgoDemoRole','jdgoDemoActivity','jdgoDemoCart']) sessionStorage.removeItem(key);
   location.replace('index.html');
 };
 selectRole(new URLSearchParams(location.search).get('role') === 'rider' ? 'rider' : 'user');
+
