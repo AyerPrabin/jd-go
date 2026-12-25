@@ -1,39 +1,13 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; form-action 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'">
-<title>Rides and parcels | JD Go</title>
-<link rel="icon" href="images/jd-go.svg">
-<link rel="stylesheet" href="go.css">
-<link rel="stylesheet" href="home.css">
-<script defer src="demo.js"></script>
-<script defer src="vehicles.js"></script>
-<script defer src="pricing.js"></script>
-<script defer src="home.js"></script>
-</head>
-<body>
-<header><div class="wrap bar">
-<a class="brand" href="index.html"><img src="images/jd-go.svg" width="44" height="44" alt="">JD Go</a>
-<nav aria-label="Main"><a href="index.html" aria-current="page">Home</a><a href="user.html">My trips</a><a href="rider.html">Rider</a></nav>
-<a class="account" id="account" href="login.html">Log in</a>
-</div></header>
-<main class="wrap">
-
-<section class="hero">
- <small>Western Nepal</small>
- <h1>Where to <em>today?</em></h1>
- <p>Ride across town or send a parcel in <br>Mahendranagar and Dhangadhi.</p>
-</section>
-<form id="trip" autocomplete="off">
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>JD Go | Western Nepal</title><link rel=stylesheet href=style.css><link rel=icon href=images/jd-go.svg>
+<header><div><button class=brand onclick="home()"><img src=images/jd-go.svg alt="">JD Go</button><small>DEMO</small><nav></nav><button id=city onclick="locationPicker()"></button><a id="account" href="login.html" aria-label="Account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></a></div></header>
+<main><section id=hero><strong>WESTERN NEPAL</strong><h1>Where to <em>today?</em></h1><p>Book a ride, send a parcel, find a stay or order food.</p><button class=cta onclick="home(0,2)">Plan a ride</button></section><section id=services></section><section id=transport hidden><form id="trip" autocomplete="off">
  <section class="card">
-  <div class="tabs" aria-label="Service" role="group">
+  <div hidden class="tabs" aria-label="Service" role="group">
    <button type="button" id="ride" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17V9l3-5h12l3 5v8H3Zm0-8h18M6 13h2m8 0h2M5 17v3m14-3v3"/></svg>Ride</button>
    <button type="button" id="parcel" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 2 7v10l10 5 10-5V7ZM2 7l10 5 10-5M12 12v10M7 4.5l10 5"/></svg>Parcel</button>
   </div>
   <h2>Plan your route</h2>
-  <div class="stops">
+  <button type="button" class="example" onclick="sample()">Try a sample route</button><div class="stops">
    <label>Pickup<input id="from" list="places" required maxlength="100" placeholder="Enter pickup point"></label>
    <button type="button" class="swap" id="swap" aria-label="Swap pickup and destination">⇅</button>
    <label>Destination<input id="to" list="places" required maxlength="100" placeholder="Where to?"></label>
@@ -58,8 +32,6 @@
   </div>
   <button class="primary" id="submit">Save demo ride</button>
  </section>
-</form>
-</main>
-<footer class="wrap">JD Go demo · Sample fares in Nepali rupees. No real dispatch or payments. Data stays in this tab.</footer>
-</body>
-</html>
+</form></section><section id=feed><div id=trips hidden><a href=user.html>My trips</a><a href=user-history.html>Trip history</a><a href=rider.html>Rider dashboard</a></div><div class=row><h2 id=results></h2><label id=search><input type=search placeholder="Search JD Go" aria-label="Search JD Go" oninput="list()"></label></div><section id=cards></section></section></main>
+<dialog></dialog><footer>JD Go demo · Sample prices in NPR · No real bookings or payments</footer><script src=demo.js></script><script src=pricing.js></script><script src=vehicles.js></script><script src=home.js></script><script src=app.js></script></html>
+
